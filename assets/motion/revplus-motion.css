@@ -1,0 +1,23 @@
+/* REVplus – dezente Animationen. Alles nur, wenn das Gerät keine reduzierte Bewegung wünscht. */
+@media (prefers-reduced-motion: no-preference) {
+  html.rp-js .rp-reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+  html.rp-js .rp-reveal.rp-in { opacity: 1; transform: none; }
+  html.rp-js .rp-hero > * { animation: rp-rise .8s cubic-bezier(.2,.7,.2,1) both; }
+  html.rp-js .rp-hero > *:nth-child(2) { animation-delay: .08s; }
+  html.rp-js .rp-hero > *:nth-child(3) { animation-delay: .16s; }
+  html.rp-js .rp-hero > *:nth-child(n+4) { animation-delay: .24s; }
+  @keyframes rp-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  a, button, summary, article { transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .25s ease, box-shadow .25s ease; }
+  header { transition: box-shadow .3s ease; }
+  header.rp-scrolled { box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+
+  details > summary [aria-hidden="true"]:last-child { display: inline-block; transition: transform .25s ease; }
+  details[open] > summary [aria-hidden="true"]:last-child { transform: rotate(45deg); }
+
+  @media (hover: hover) {
+    a[style*="background: #FF00CC"]:hover { background: #FF66E0 !important; transform: translateY(-1px); box-shadow: 0 8px 20px rgba(255,0,204,.25); }
+    a[style*="border: 1.5px solid"]:hover { border-color: #FF00CC !important; }
+    article:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,.25); }
+  }
+}

@@ -1,0 +1,16 @@
+# REVplus Hotelberatung
+
+> Revenue Management als Service für Hotels ab 20 Zimmern in Österreich, Deutschland und Südtirol. Sitz in Landeck, Tirol. Gründer: Andreas Nimmervoll.
+
+REVplus baut die Preislogik von Hotels auf, setzt sie in den Hotelsystemen um und übernimmt die laufende Preissteuerung. Ein Schwerpunkt ist das Mitbewerber-Preisprofil: Preise der Mitbewerber werden direkt aus deren Buchungsmaschinen gelesen statt von Booking.com.
+
+## Seiten
+- [Revenue Management](https://rev-plus.at/revenue-management): Leistungsumfang, Ablauf, Ergebnisse
+- [Mitbewerber-Preisprofil](https://rev-plus.at/preisprofil): Direktpreise statt OTA-Preise, kostenloser Preisprofil-Check
+- [Vertrieb und OTAs](https://rev-plus.at/vertrieb): Kanalmix und Direktbuchungen
+- [System-Setup](https://rev-plus.at/systeme): PMS, Channel Manager, RMS mit strategisch ausgewählten Partnern
+- [Referenzen und Fallstudien](https://rev-plus.at/referenzen)
+- [Über uns und Team](https://rev-plus.at/ueber-uns)
+- [FAQ](https://rev-plus.at/faq)
+- [Glossar](https://rev-plus.at/glossar)
+- [Kontakt und Erstgespräch](https://rev-plus.at/#kontakt)
