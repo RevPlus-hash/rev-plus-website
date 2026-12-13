@@ -1,6 +1,6 @@
 /* REVplus – Formulare (Preisprofil-Check, Kontakt) über Web3Forms an das Büro-Postfach */
 (function () {
-  var KEY = '';
+  var KEY = '9b44faa2-c5b6-408f-bed5-6ba4a7818e24';
   function contact() {
     var a = document.querySelector('footer a[href^="mailto:"]') || document.querySelector('a[href^="mailto:"]');
     return a ? a.getAttribute('href').replace(/^mailto:/, '').split('?')[0] : '';
