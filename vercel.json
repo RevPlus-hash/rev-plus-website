@@ -3,6 +3,39 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "rev-plus-website.vercel.app"
+        }
+      ],
+      "destination": "https://rev-plus.at/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "rev-plus-website-office-7946.vercel.app"
+        }
+      ],
+      "destination": "https://rev-plus.at/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "rev-plus-website-git-main-office-7946.vercel.app"
+        }
+      ],
+      "destination": "https://rev-plus.at/:path*",
+      "permanent": true
+    },
+    {
       "source": "/index",
       "destination": "/",
       "permanent": true
