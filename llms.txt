@@ -5,6 +5,7 @@
 RevPlus baut die Preislogik von Hotels auf, setzt sie in den Hotelsystemen um und übernimmt die laufende Preissteuerung. Ein Schwerpunkt ist das Mitbewerber-Preisprofil: Preise der Mitbewerber werden direkt aus deren Buchungsmaschinen gelesen statt von Booking.com.
 
 ## Seiten
+- [Hotelberatung](https://rev-plus.at/hotelberatung): Hotelberatung für Hotels in Österreich, Deutschland und der Schweiz
 - [Revenue Management](https://rev-plus.at/revenue-management): Leistungsumfang, Ablauf, Ergebnisse
 - [Mitbewerber-Preisprofil](https://rev-plus.at/preisprofil): Direktpreise statt OTA-Preise, kostenloser Preisprofil-Check
 - [Vertrieb und OTAs](https://rev-plus.at/vertrieb): Kanalmix und Direktbuchungen
