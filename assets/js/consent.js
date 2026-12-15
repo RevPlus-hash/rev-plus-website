@@ -47,20 +47,21 @@
 
   /* ---------- Banner ---------- */
   var css = '' +
-    '.rp-cc{font-family:\'Grift\',system-ui,sans-serif;position:fixed;z-index:9999;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;background:#232320;color:#F2F1EC;border:1px solid #3A3A36;border-radius:16px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.45);font-size:15px;line-height:1.5}' +
-    '.rp-cc h2{margin:0 0 8px;font-size:18px;line-height:1.3}' +
-    '.rp-cc p{margin:0 0 14px;color:#D9D8D2}' +
+    '.rp-cc{font-family:\'Grift\',system-ui,sans-serif;position:fixed;z-index:9999;left:16px;right:16px;bottom:16px;max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:8px 32px;align-items:center;background:#232320;color:#F2F1EC;border:1px solid #3A3A36;border-radius:16px;padding:20px 24px;box-shadow:0 20px 50px rgba(0,0,0,.45);font-size:15px;line-height:1.5}' +
+    '.rp-cc h2{margin:0 0 4px;font-size:17px;line-height:1.3}' +
+    '.rp-cc p{margin:0;color:#D9D8D2}' +
     '.rp-cc a{color:#F2F1EC;text-decoration:underline;text-decoration-color:#FF00CC;text-underline-offset:3px}' +
-    '.rp-cc-btns{display:flex;flex-wrap:wrap;gap:10px}' +
-    '.rp-cc button{font-family:inherit;font-weight:700;font-size:15px;min-height:46px;padding:0 18px;border-radius:8px;cursor:pointer;flex:1 1 160px}' +
+    '.rp-cc-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end}' +
+    '.rp-cc-det{grid-column:1/-1}' +
+    '.rp-cc button{font-family:inherit;font-weight:700;font-size:15px;min-height:46px;padding:0 22px;border-radius:8px;cursor:pointer;flex:none}' +
     '.rp-cc .rp-cc-yes{background:#FF00CC;color:#1B1B19;border:0}' +
     '.rp-cc .rp-cc-no{background:transparent;color:#F2F1EC;border:1.5px solid #6A6A64}' +
-    '.rp-cc .rp-cc-more{background:none;border:0;color:#D9D8D2;text-decoration:underline;font-weight:600;padding:0;min-height:36px;flex:none;margin-top:6px}' +
-    '.rp-cc fieldset{border:1px solid #3A3A36;border-radius:10px;margin:0 0 14px;padding:10px 14px}' +
+    '.rp-cc .rp-cc-more{background:none;border:0;color:#D9D8D2;text-decoration:underline;font-weight:600;padding:0 8px;flex:none}' +
+    '.rp-cc fieldset{border:1px solid #3A3A36;border-radius:10px;margin:8px 0 0;padding:8px 14px;display:flex;flex-wrap:wrap;gap:0 32px}' +
     '.rp-cc label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;color:#D9D8D2}' +
     '.rp-cc input{width:20px;height:20px;accent-color:#FF00CC;flex:none;margin-top:2px}' +
     '.rp-cc strong{color:#F2F1EC}' +
-    '@media (max-width:767px){.rp-cc{left:10px;right:10px;bottom:10px;padding:18px}}';
+    '@media (max-width:899px){.rp-cc{grid-template-columns:1fr;gap:14px;left:10px;right:10px;bottom:10px;padding:18px}.rp-cc-btns{justify-content:stretch}.rp-cc .rp-cc-no,.rp-cc .rp-cc-yes{flex:1 1 140px}.rp-cc .rp-cc-more{order:3;padding:0;min-height:36px}.rp-cc-det{order:1}.rp-cc-btns{order:2}}';
 
   function banner(showDetails) {
     if (document.querySelector('.rp-cc')) return;
@@ -73,16 +74,16 @@
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-labelledby', 'rp-cc-t');
     box.innerHTML =
-      '<h2 id="rp-cc-t">Cookies und Werbung</h2>' +
-      '<p>Wir möchten Google Ads nutzen, um zu messen, ob unsere Anzeigen zu Anfragen führen. Dafür setzt Google Cookies – nur mit eurer Zustimmung. Ihr könnt sie jederzeit unten auf der Seite unter „Cookie-Einstellungen“ ändern. Mehr dazu in der <a href="/datenschutz#cookies">Datenschutzerklärung</a>.</p>' +
+      '<div><h2 id="rp-cc-t">Cookies und Werbung</h2>' +
+      '<p>Mit eurer Zustimmung nutzen wir Google Ads, um zu messen, ob unsere Anzeigen zu Anfragen führen. Ändern könnt ihr das jederzeit unter „Cookie-Einstellungen“. Mehr in der <a href="/datenschutz#cookies">Datenschutzerklärung</a>.</p></div>' +
       '<div class="rp-cc-det" hidden><fieldset><legend class="rp-sr" style="position:absolute;left:-9999px">Kategorien</legend>' +
       '<label><input type="checkbox" checked disabled><span><strong>Notwendig</strong> – speichert nur eure Auswahl. Immer aktiv.</span></label>' +
       '<label><input type="checkbox" class="rp-cc-m"' + (cur && cur.marketing ? ' checked' : '') + '><span><strong>Marketing</strong> – Google Ads Conversion-Tracking.</span></label>' +
       '</fieldset></div>' +
-      '<div class="rp-cc-btns"><button type="button" class="rp-cc-no">Nur notwendige</button><button type="button" class="rp-cc-yes">Alle akzeptieren</button></div>' +
-      '<button type="button" class="rp-cc-more">Einstellungen</button>';
+      '<div class="rp-cc-btns"><button type="button" class="rp-cc-more">Einstellungen</button><button type="button" class="rp-cc-no">Nur notwendige</button><button type="button" class="rp-cc-yes">Alle akzeptieren</button></div>';
     document.body.appendChild(box);
     var det = box.querySelector('.rp-cc-det'), more = box.querySelector('.rp-cc-more'), yes = box.querySelector('.rp-cc-yes');
+    box.appendChild(det);
     function openDet() { det.hidden = false; more.textContent = 'Auswahl speichern'; more.dataset.save = '1'; }
     if (showDetails) openDet();
     function close(v) { apply(v); box.remove(); }
