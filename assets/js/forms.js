@@ -1,4 +1,4 @@
-/* REVplus – Formulare (Preisprofil-Check, Kontakt) über Web3Forms an das Büro-Postfach */
+/* RevPlus – Formulare (Preisprofil-Check, Kontakt) über Web3Forms an das Büro-Postfach */
 (function () {
   var KEY = '9b44faa2-c5b6-408f-bed5-6ba4a7818e24';
   function contact() {

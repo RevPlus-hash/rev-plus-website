@@ -1,4 +1,4 @@
-/* REVplus – Cookie-Einwilligung und Google Ads (Consent Mode v2).
+/* RevPlus – Cookie-Einwilligung und Google Ads (Consent Mode v2).
    Google wird erst geladen, wenn Marketing-Cookies erlaubt wurden. */
 (function () {
   var CFG = window.RP_CONSENT || {};
