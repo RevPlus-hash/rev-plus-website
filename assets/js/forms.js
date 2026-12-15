@@ -31,6 +31,7 @@
     var subject = (kind === 'check' ? 'Preisprofil-Check: ' : 'Kontaktanfrage: ') + (hotel || email.value);
     var btn = form.querySelector('button');
     var done = function () {
+      if (window.rpConversion) window.rpConversion(kind === 'check' ? 'check' : 'form');
       form.innerHTML = '<div role="status" style="padding:8px 0"><p style="margin:0 0 8px;font-size:22px;font-weight:700;color:#F2F1EC">Danke, das ist angekommen.</p><p style="margin:0;color:#D9D8D2">' +
         (kind === 'check' ? 'Wir erstellen euer Preisprofil und melden uns persönlich mit den Ergebnissen.' : 'Wir melden uns in Kürze persönlich bei euch.') + '</p></div>';
     };
