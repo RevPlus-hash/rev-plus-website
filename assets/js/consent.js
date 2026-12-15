@@ -1,9 +1,10 @@
-/* REVplus – Cookie-Einwilligung und Google Ads (Consent Mode v2).
+/* RevPlus – Cookie-Einwilligung und Google Ads (Consent Mode v2).
    Google wird erst geladen, wenn Marketing-Cookies erlaubt wurden. */
 (function () {
   var CFG = window.RP_CONSENT || {};
   var ADS = CFG.ads || '';          // z. B. AW-123456789
   var CONV = CFG.conv || {};        // { form: 'label', check: 'label', booking: 'label', call: 'label' }
+  var GTM = CFG.gtm || '';          // z. B. GTM-ABC1234 – wenn gesetzt, laufen alle Tags über den Tag Manager
   var KEY = 'rp-consent-v1';
   var MAX_AGE = 1000 * 60 * 60 * 24 * 180; // 6 Monate
 
@@ -25,15 +26,20 @@
   }
 
   var loaded = false;
+  function load(src) {
+    var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s);
+  }
   function apply(v) {
     var g = v && v.marketing ? 'granted' : 'denied';
     gtag('consent', 'update', { ad_storage: g, ad_user_data: g, ad_personalization: g });
-    if (v && v.marketing && ADS && !CFG.demo && !loaded) {
+    if (!v || !v.marketing || CFG.demo || loaded) return;
+    if (GTM) {
       loaded = true;
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ADS);
-      document.head.appendChild(s);
+      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      load('https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(GTM));
+    } else if (ADS) {
+      loaded = true;
+      load('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ADS));
       gtag('js', new Date());
       gtag('config', ADS);
     }
@@ -41,8 +47,10 @@
 
   window.rpConversion = function (type) {
     var v = read();
-    if (!v || !v.marketing || !ADS || !CONV[type]) return;
-    gtag('event', 'conversion', { send_to: ADS + '/' + CONV[type] });
+    if (!v || !v.marketing) return;
+    /* Tag Manager: Ereignis „rp_conversion“ mit rp_type = form | check | booking | call */
+    window.dataLayer.push({ event: 'rp_conversion', rp_type: type });
+    if (!GTM && ADS && CONV[type]) gtag('event', 'conversion', { send_to: ADS + '/' + CONV[type] });
   };
 
   /* ---------- Banner ---------- */
@@ -75,7 +83,7 @@
     box.setAttribute('aria-labelledby', 'rp-cc-t');
     box.innerHTML =
       '<div><h2 id="rp-cc-t">Cookies und Werbung</h2>' +
-      '<p>Mit eurer Zustimmung nutzen wir Google Ads, um zu messen, ob unsere Anzeigen zu Anfragen führen. Ändern könnt ihr das jederzeit unter „Cookie-Einstellungen“. Mehr in der <a href="/datenschutz#cookies">Datenschutzerklärung</a>.</p></div>' +
+      '<p>Mit eurer Zustimmung nutzen wir Google-Dienste (Google Tag Manager und Google Ads), um zu messen, ob unsere Anzeigen zu Anfragen führen. Ändern könnt ihr das jederzeit unter „Cookie-Einstellungen“. Mehr in der <a href="/datenschutz#cookies">Datenschutzerklärung</a>.</p></div>' +
       '<div class="rp-cc-det" hidden><fieldset><legend class="rp-sr" style="position:absolute;left:-9999px">Kategorien</legend>' +
       '<label><input type="checkbox" checked disabled><span><strong>Notwendig</strong> – speichert nur eure Auswahl. Immer aktiv.</span></label>' +
       '<label><input type="checkbox" class="rp-cc-m"' + (cur && cur.marketing ? ' checked' : '') + '><span><strong>Marketing</strong> – Google Ads Conversion-Tracking.</span></label>' +
