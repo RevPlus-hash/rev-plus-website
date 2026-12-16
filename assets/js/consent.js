@@ -1,5 +1,6 @@
-/* RevPlus – Cookie-Einwilligung und Google Ads (Consent Mode v2).
-   Google wird erst geladen, wenn Marketing-Cookies erlaubt wurden. */
+/* RevPlus – Cookie-Einwilligung und Google Ads (Consent Mode v2, erweitert).
+   Der Tag Manager lädt immer, startet aber mit „denied“: ohne Zustimmung keine Cookies,
+   Google erhält nur cookielose Signale ohne Kennungen. Mit Zustimmung volles Tracking. */
 (function () {
   var CFG = window.RP_CONSENT || {};
   var ADS = CFG.ads || '';          // z. B. AW-123456789
@@ -11,6 +12,7 @@
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
   gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
+  gtag('set', 'ads_data_redaction', true);
 
   function read() {
     try {
@@ -31,8 +33,11 @@
   }
   function apply(v) {
     var g = v && v.marketing ? 'granted' : 'denied';
-    gtag('consent', 'update', { ad_storage: g, ad_user_data: g, ad_personalization: g });
-    if (!v || !v.marketing || CFG.demo || loaded) return;
+    if (v) {
+      gtag('consent', 'update', { ad_storage: g, ad_user_data: g, ad_personalization: g });
+      gtag('set', 'ads_data_redaction', g !== 'granted');
+    }
+    if (CFG.demo || loaded) return;
     if (GTM) {
       loaded = true;
       window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
@@ -46,8 +51,7 @@
   }
 
   window.rpConversion = function (type) {
-    var v = read();
-    if (!v || !v.marketing) return;
+    /* Ohne Zustimmung sendet Google Ads nur ein cookieloses Signal (Consent Mode). */
     /* Tag Manager: Ereignis „rp_conversion“ mit rp_type = form | check | booking | call */
     window.dataLayer.push({ event: 'rp_conversion', rp_type: type });
     if (!GTM && ADS && CONV[type]) gtag('event', 'conversion', { send_to: ADS + '/' + CONV[type] });
@@ -83,7 +87,7 @@
     box.setAttribute('aria-labelledby', 'rp-cc-t');
     box.innerHTML =
       '<div><h2 id="rp-cc-t">Cookies und Werbung</h2>' +
-      '<p>Mit eurer Zustimmung nutzen wir Google-Dienste (Google Tag Manager und Google Ads), um zu messen, ob unsere Anzeigen zu Anfragen führen. Ändern könnt ihr das jederzeit unter „Cookie-Einstellungen“. Mehr in der <a href="/datenschutz#cookies">Datenschutzerklärung</a>.</p></div>' +
+      '<p>Wir nutzen Google Tag Manager und Google Ads, um zu messen, ob unsere Anzeigen zu Anfragen führen. Cookies setzt Google nur mit eurer Zustimmung; ohne Zustimmung erhält Google nur anonyme Signale ohne Cookies. Ändern könnt ihr das jederzeit unter „Cookie-Einstellungen“. Mehr in der <a href="/datenschutz#cookies">Datenschutzerklärung</a>.</p></div>' +
       '<div class="rp-cc-det" hidden><fieldset><legend class="rp-sr" style="position:absolute;left:-9999px">Kategorien</legend>' +
       '<label><input type="checkbox" checked disabled><span><strong>Notwendig</strong> – speichert nur eure Auswahl. Immer aktiv.</span></label>' +
       '<label><input type="checkbox" class="rp-cc-m"' + (cur && cur.marketing ? ' checked' : '') + '><span><strong>Marketing</strong> – Google Ads Conversion-Tracking.</span></label>' +
@@ -131,7 +135,8 @@
     footerLink();
     trackClicks();
     var v = read();
-    if (v) apply(v); else banner(false);
+    apply(v);
+    if (!v) banner(false);
     if (location.hash === '#cookie-einstellungen') banner(true);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
