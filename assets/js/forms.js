@@ -11,8 +11,10 @@
     var t = l ? l.textContent.replace(/\s+/g, ' ').trim() : (el.name || 'Feld');
     return t.replace(/\(Pflicht\)|\*/g, '').trim();
   }
-  /* Spamschutz: Auffällige Anfragen werden nicht verworfen, sondern im Betreff markiert
-     und nicht als Conversion gezählt. So geht keine echte Anfrage verloren. */
+  /* Spamschutz in zwei Stufen:
+     - eindeutiger Spam (verstecktes Feld ausgefüllt, zu schnell, typische Spam-Sätze) wird gar nicht versendet;
+       der Absender sieht trotzdem die Danke-Meldung, damit Bots nichts merken.
+     - nur auffällige Anfragen (Links, Freemailer) kommen mit [Spamverdacht] im Betreff an und zählen nicht als Conversion. */
   var START = Date.now();
   var TRAP = 'rp-homepage';
   var FREEMAIL = /@(yahoo|ymail|gmail|googlemail|outlook|hotmail|live|msn|aol|icloud|gmx|web|mail|proton|protonmail)\.[a-z.]+$/i;
@@ -27,10 +29,19 @@
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addTraps); else addTraps();
+  var SPAM_TEXT = /(send|reply|respond|write|antworte\w*|schreib\w*)\s+(with\s+|mit\s+)?["'„“”‚‘’]?\s*(yes|ja)\b|no commission|keine provision|free listing|travel catalog|business directory|add your business|list your (hotel|business)|seo (services|agency|expert)|backlinks?|guest post|rank(ing)? (on|in) google|first page of google|increase (your )?(website )?traffic|web ?design (services|agency)|app development|crypto|bitcoin|casino|forex|loan offer|whatsapp me|telegram|unsubscribe|opt[- ]out/i;
+  function hardSpam(form) {
+    var trap = form.querySelector('input[name="' + TRAP + '"]');
+    if (trap && trap.value) return 'verstecktes Feld ausgefüllt';
+    if (Date.now() - START < 3000) return 'in unter 3 Sekunden abgeschickt';
+    var all = Array.prototype.map.call(form.querySelectorAll('input:not([type="checkbox"]), textarea'), function (el) { return el.value; }).join(' ');
+    if (SPAM_TEXT.test(all)) return 'typischer Spam-Text';
+    return '';
+  }
   function suspicion(form) {
     var why = [], trap = form.querySelector('input[name="' + TRAP + '"]');
     if (trap && trap.value) why.push('verstecktes Feld ausgefüllt');
-    if (Date.now() - START < 4000) why.push('in unter 4 Sekunden abgeschickt');
+    if (Date.now() - START < 6000) why.push('in unter 6 Sekunden abgeschickt');
     var name = form.querySelector('input[name="name"]'), text = form.querySelector('textarea');
     if (name && /https?:|www\./i.test(name.value)) why.push('Link im Namen');
     if (text && ((text.value.match(/https?:\/\//gi) || []).length > 1 || /<a\s|\[url/i.test(text.value))) why.push('mehrere Links in der Nachricht');
@@ -48,7 +59,11 @@
     if (hotelEl && !/[a-zäöüß].*[a-zäöüß]/i.test(hotelEl.value)) { msg.style.color = '#FF66E0'; msg.textContent = 'Bitte gebt euer Hotel und den Ort an.'; hotelEl.focus(); return; }
     if (!email.value || !email.checkValidity()) { msg.style.color = '#FF66E0'; msg.textContent = 'Bitte gebt eine gültige E-Mail-Adresse an.'; email.focus(); return; }
     if (privacy && !privacy.checked) { msg.style.color = '#FF66E0'; msg.textContent = 'Bitte bestätigt die Datenschutzerklärung.'; privacy.focus(); return; }
-    if (form.querySelector('input[name="botcheck"]').checked) return;
+    var bc = form.querySelector('input[name="botcheck"]');
+    if ((bc && bc.checked) || hardSpam(form)) {
+      form.innerHTML = '<div role="status" style="padding:8px 0"><p style="margin:0 0 8px;font-size:22px;font-weight:700;color:#F2F1EC">Danke, das ist angekommen.</p><p style="margin:0;color:#D9D8D2">Wir melden uns in Kürze persönlich bei euch.</p></div>';
+      return;
+    }
     var data = {}, hotel = '';
     form.querySelectorAll('input:not([type="checkbox"]), textarea').forEach(function (el) {
       if (!el.value || el.name === TRAP) return;
